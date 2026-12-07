@@ -1,0 +1,33 @@
+{
+  "topic": "India Electric Two-Wheeler Market (2025-2026)",
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "India Mobility EV Registration Bulletin",
+      "url": "https://research.kjsit-demo.example/ev-registrations-fy25",
+      "published_date": "2026-01-15",
+      "excerpt": "Electric two-wheeler retail registrations in India crossed 1.14 million units in FY25, accounting for 6.1% of total two-wheeler sales. Urban metros contributed 58% of total demand."
+    },
+    {
+      "source_id": "S2",
+      "title": "Clean Transport Battery Cost Brief",
+      "url": "https://research.kjsit-demo.example/ev-battery-costs-2026",
+      "published_date": "2026-02-10",
+      "excerpt": "Battery pack costs declined by 18.5% year-on-year, lowering average entry-level electric scooter prices to INR 94,000. Total public charging stations reached 25,200 nationwide."
+    },
+    {
+      "source_id": "S3",
+      "title": "Auto & Fleet Electrification Outlook",
+      "url": "https://research.kjsit-demo.example/ev-cagr-outlook-2030",
+      "published_date": "2026-03-05",
+      "excerpt": "India's electric two-wheeler segment is projected to grow at a 34.2% CAGR through 2030, driven by fleet electrification and last-mile delivery adoption."
+    },
+    {
+      "source_id": "S4",
+      "title": "EV Demand Incentive Policy Summary",
+      "url": "https://research.kjsit-demo.example/ev-incentive-outlay-2026",
+      "published_date": "2025-11-20",
+      "excerpt": "The national EV outlay of INR 10,900 crore allocates INR 1,772 crore specifically for electric two-wheeler demand incentives covering 2.47 million vehicles."
+    }
+  ]
+}

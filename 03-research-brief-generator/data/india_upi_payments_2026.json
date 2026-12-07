@@ -1,0 +1,26 @@
+{
+  "topic": "India UPI & Digital Payments Ecosystem (2025-2026)",
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Retail Digital Payments Volume Report",
+      "url": "https://research.kjsit-demo.example/upi-monthly-volume-2026",
+      "published_date": "2026-02-28",
+      "excerpt": "UPI processed 16.9 billion monthly transactions worth INR 23.4 lakh crore in January 2026, representing 83% of India's retail digital payment volume."
+    },
+    {
+      "source_id": "S2",
+      "title": "Merchant QR & P2M Growth Review",
+      "url": "https://research.kjsit-demo.example/upi-merchant-growth-2026",
+      "published_date": "2026-01-30",
+      "excerpt": "Person-to-merchant transactions grew 46% year-on-year, with average merchant ticket size at INR 645 across 61 million active QR terminals."
+    },
+    {
+      "source_id": "S3",
+      "title": "Cross-Border Instant Payments Update",
+      "url": "https://research.kjsit-demo.example/upi-cross-border-2026",
+      "published_date": "2026-02-12",
+      "excerpt": "UPI merchant acceptance is live across 7 international markets, cutting cross-border remittance settlement costs by 42% compared to legacy wire transfers."
+    }
+  ]
+}

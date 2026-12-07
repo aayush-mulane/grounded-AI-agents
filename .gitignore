@@ -1,0 +1,18 @@
+# Environment & secrets
+.env
+.streamlit/secrets.toml
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local databases & temporary outputs
+*.db
+*.sqlite3
+chroma_db/
+.DS_Store
+04-workflow-automation/outputs/*.md
+!04-workflow-automation/outputs/.gitkeep

@@ -1,0 +1,5 @@
+Txn_ID,Bill_Date,Dept,Total_INR,Approval_Status
+CSV-201,22/11/2026,IT,9500,Approved
+CSV-202,24/11/2026,EXTC,0,Pending
+CSV-203,99/99/2026,COMPS,54000,Pending
+CSV-204,25/11/2026,AI-DS,15200,Approved

@@ -1,0 +1,5 @@
+KJSIT Annual AI Hackathon Rules (Synthetic Test Document)
+
+Team Size: Each team must have between 2 and 4 students from KJSIT.
+Duration: The hackathon runs for 24 hours starting Saturday 9:00 AM in the Main Auditorium.
+Prize Pool: First place receives INR 25,000, second place INR 15,000, and third place INR 10,000.

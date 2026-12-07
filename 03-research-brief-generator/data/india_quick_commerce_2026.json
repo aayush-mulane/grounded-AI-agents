@@ -1,0 +1,26 @@
+{
+  "topic": "India Quick Commerce Market (2025-2026)",
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "India Retail & Quick Commerce Snapshot",
+      "url": "https://research.kjsit-demo.example/quick-commerce-gov-fy25",
+      "published_date": "2026-01-22",
+      "excerpt": "India's quick commerce gross order value reached USD 5.5 billion in FY25, expanding 74% year-on-year across top 30 cities."
+    },
+    {
+      "source_id": "S2",
+      "title": "Dark-Store Unit Economics Benchmark",
+      "url": "https://research.kjsit-demo.example/quick-commerce-darkstores-2026",
+      "published_date": "2026-02-18",
+      "excerpt": "Average order value stabilized at INR 540 while dark-store counts surpassed 2,850 across leading platforms. Non-grocery categories now contribute 28% of basket value."
+    },
+    {
+      "source_id": "S3",
+      "title": "Urban Instant Delivery Consumer Pulse",
+      "url": "https://research.kjsit-demo.example/instant-delivery-metros-2026",
+      "published_date": "2026-03-01",
+      "excerpt": "Instant 10-to-15 minute delivery orders represent 39% of online grocery spend in Tier-1 Indian metros, with repeat purchase frequency averaging 6.4 orders per month."
+    }
+  ]
+}

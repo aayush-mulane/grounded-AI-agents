@@ -1,0 +1,26 @@
+{
+  "topic": "India Enterprise AI SaaS Adoption (2026)",
+  "sources": [
+    {
+      "source_id": "U1",
+      "title": "Enterprise AI Readiness Index",
+      "url": "https://research.kjsit-demo.example/ai-saas-spending-2026",
+      "published_date": "2026-02-05",
+      "excerpt": "Enterprise AI SaaS spending in India reached USD 2.8 billion in FY26, with 64% of mid-market IT firms piloting agentic workflows."
+    },
+    {
+      "source_id": "U2",
+      "title": "Compute & Startup Ecosystem Note",
+      "url": "https://research.kjsit-demo.example/ai-compute-startups-2026",
+      "published_date": "2026-01-18",
+      "excerpt": "Subsidized GPU compute access lowered startup inference costs by 31%, supporting over 1,450 registered AI startups."
+    },
+    {
+      "source_id": "U3",
+      "title": "Vertical AI SaaS Retention Benchmark",
+      "url": "https://research.kjsit-demo.example/vertical-saas-ndr-2026",
+      "published_date": "2026-03-02",
+      "excerpt": "Indian vertical AI SaaS companies reported a median net dollar retention of 114% and cut customer support resolution time by 38%."
+    }
+  ]
+}

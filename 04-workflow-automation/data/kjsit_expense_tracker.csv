@@ -1,0 +1,151 @@
+record_id,date,department,category,amount_inr,status,submitted_by,notes
+EXP-2026-0001,2026-11-10,EXTC,Cloud Credits,1480.29,Approved,Faculty_8,Standard department procurement
+EXP-2026-0002,2026-11-26,Admin,Lab Equipment,3587.87,Under Review,Faculty_14,Standard department procurement
+EXP-2026-0003,2026-11-29,COMPS,Stationery,3348.51,Approved,Faculty_1,Standard department procurement
+EXP-2026-0004,2026-11-13,Admin,Software License,20275.73,Approved,Faculty_8,Standard department procurement
+EXP-2026-0005,2026-11-16,,Cloud Credits,8366.79,Rejected,Faculty_14,Standard department procurement
+EXP-2026-0006,2026-11-20,EXTC,Lab Equipment,5029.04,Approved,Faculty_3,Standard department procurement
+EXP-2026-0007,2026-11-18,EXTC,Stationery,10564.24,Approved,Faculty_9,Standard department procurement
+EXP-2026-0008,2026-11-29,IT,Software License,13296.36,Under Review,Faculty_3,Standard department procurement
+EXP-2026-0009,2026-11-13,Admin,Workshop,23359.81,Approved,Faculty_7,Standard department procurement
+EXP-2026-0010,2026-11-08,COMPS,Workshop,2046.42,Approved,Faculty_3,Standard department procurement
+EXP-2026-0011,2026-11-23,AI-DS,Travel,11139.43,Approved,Faculty_12,Standard department procurement
+EXP-2026-0012,2026-11-25,EXTC,Travel,,Approved,Faculty_3,Standard department procurement
+EXP-2026-0013,2026-11-11,COMPS,Cloud Credits,5454.97,Under Review,Faculty_15,Standard department procurement
+EXP-2026-0014,2026-11-18,Admin,Cloud Credits,27715.04,Approved,Faculty_11,Standard department procurement
+EXP-2026-0015,2026-11-06,IT,Workshop,7030.11,Approved,Faculty_13,Standard department procurement
+EXP-2026-0016,2026-11-22,Admin,Travel,6538.73,Approved,Faculty_11,Standard department procurement
+EXP-2026-0017,2026-11-24,AI-DS,Cloud Credits,14379.09,Under Review,Faculty_9,Standard department procurement
+EXP-2026-0018,2026-11-26,Admin,Workshop,21063.70,Approved,Faculty_14,Standard department procurement
+EXP-2026-0019,2026-11-12,COMPS,Stationery,10646.30,Pending,Faculty_16,Standard department procurement
+,2026-11-28,COMPS,Travel,24222.00,Approved,Faculty_6,Standard department procurement
+EXP-2026-0021,2026-11-09,AI-DS,Software License,17022.33,Pending,Faculty_15,Standard department procurement
+EXP-2026-0022,2026-11-14,IT,Travel,27213.33,Approved,Faculty_4,Standard department procurement
+EXP-2026-0023,2026-11-09,EXTC,Lab Equipment,21223.88,Rejected,Faculty_10,Standard department procurement
+EXP-2026-0024,2026-11-17,EXTC,Stationery,13141.28,Approved,Faculty_6,Standard department procurement
+EXP-2026-0003,2026-11-14,EXTC,Travel,24478.11,Approved,Faculty_17,Standard department procurement
+EXP-2026-0026,2026-11-11,COMPS,Stationery,4957.23,Approved,Faculty_17,Standard department procurement
+EXP-2026-0027,2026-11-30,IT,Lab Equipment,9617.04,Rejected,Faculty_12,Standard department procurement
+EXP-2026-0028,2026-11-21,Admin,Lab Equipment,2375.56,Approved,Faculty_3,Standard department procurement
+EXP-2026-0029,2026-11-07,Admin,Cloud Credits,22995.83,Pending,Faculty_5,Standard department procurement
+EXP-2026-0030,2026-11-09,COMPS,Workshop,26554.28,Pending,Faculty_17,Standard department procurement
+EXP-2026-0031,32-13-2026,Admin,Travel,27030.67,Pending,Faculty_7,Standard department procurement
+EXP-2026-0032,2026-11-08,EXTC,Software License,11652.59,Approved,Faculty_17,Standard department procurement
+EXP-2026-0033,2026-11-16,IT,Workshop,7543.03,Approved,Faculty_1,Standard department procurement
+EXP-2026-0034,2026-11-12,COMPS,Lab Equipment,7059.12,Rejected,Faculty_3,Standard department procurement
+EXP-2026-0035,2026-11-08,IT,Lab Equipment,2401.37,Under Review,Faculty_11,Standard department procurement
+EXP-2026-0036,2026-11-28,AI-DS,Cloud Credits,7273.73,Rejected,Faculty_18,Standard department procurement
+EXP-2026-0037,2026-11-26,Admin,Stationery,26245.99,Under Review,Faculty_16,Standard department procurement
+EXP-2026-0038,2026-11-23,COMPS,Lab Equipment,22763.92,Pending,Faculty_4,Standard department procurement
+EXP-2026-0039,TBD,AI-DS,Software License,10436.89,Pending,Faculty_2,Standard department procurement
+EXP-2026-0040,2026-11-09,IT,Lab Equipment,27569.29,Under Review,Faculty_13,Standard department procurement
+EXP-2026-0041,2026-11-07,IT,Cloud Credits,22576.12,Approved,Faculty_7,Standard department procurement
+EXP-2026-0042,2026-11-24,AI-DS,Cloud Credits,13002.29,Rejected,Faculty_9,Standard department procurement
+EXP-2026-0043,2026-11-16,IT,Software License,24586.02,Approved,Faculty_18,Standard department procurement
+EXP-2026-0044,2026-11-27,Admin,Lab Equipment,18538.34,Approved,Faculty_3,Standard department procurement
+EXP-2026-0045,2027-02-15,AI-DS,Software License,5323.66,Approved,Faculty_7,Standard department procurement
+EXP-2026-0046,2026-11-18,IT,Software License,5278.13,Approved,Faculty_9,Standard department procurement
+EXP-2026-0047,2026-11-16,Admin,Travel,12305.80,Approved,Faculty_16,Standard department procurement
+EXP-2026-0048,2026-11-26,IT,Stationery,8870.45,Approved,Faculty_18,Standard department procurement
+EXP-2026-0049,2026-11-29,IT,Stationery,9330.05,Under Review,Faculty_16,Standard department procurement
+EXP-2026-0050,2026-11-14,Admin,Lab Equipment,5082.17,Rejected,Faculty_6,Standard department procurement
+EXP-2026-0051,2026-11-28,COMPS,Software License,2648.54,Rejected,Faculty_4,Standard department procurement
+EXP-2026-0011,2026-11-12,IT,Stationery,16546.60,Approved,Faculty_3,Standard department procurement
+EXP-2026-0053,2026-11-17,Admin,Workshop,16675.89,Under Review,Faculty_9,Standard department procurement
+EXP-2026-0054,2026-11-24,COMPS,Workshop,20280.42,Under Review,Faculty_13,Standard department procurement
+EXP-2026-0055,2026-11-26,AI-DS,Workshop,18357.62,Under Review,Faculty_3,Standard department procurement
+EXP-2026-0056,2026-11-30,Admin,Lab Equipment,17695.53,Pending,Faculty_3,Standard department procurement
+EXP-2026-0057,2026-11-13,COMPS,Workshop,14560.06,Approved,Faculty_3,Standard department procurement
+EXP-2026-0058,2026-11-23,AI-DS,Stationery,8551.66,Approved,Faculty_10,Standard department procurement
+EXP-2026-0059,2026-11-11,Admin,Workshop,15187.19,Under Review,Faculty_4,Standard department procurement
+EXP-2026-0060,2026-11-26,IT,Travel,#VALUE!,Approved,Faculty_18,Standard department procurement
+EXP-2026-0061,2026-11-26,COMPS,Travel,8463.77,Approved,Faculty_11,Standard department procurement
+EXP-2026-0062,2026-11-24,EXTC,Stationery,18051.27,Under Review,Faculty_16,Standard department procurement
+EXP-2026-0063,2026-11-22,AI-DS,Workshop,3310.52,Approved,Faculty_2,Standard department procurement
+EXP-2026-0064,2026-11-30,EXTC,Cloud Credits,21774.44,Approved,Faculty_15,Standard department procurement
+EXP-2026-0065,2026-11-13,IT,Lab Equipment,12433.08,Under Review,Faculty_3,Standard department procurement
+EXP-2026-0066,2026-11-08,EXTC,Stationery,15640.06,Approved,Faculty_18,Standard department procurement
+EXP-2026-0067,2026-11-26,EXTC,Workshop,4266.52,Pending,Faculty_2,Standard department procurement
+EXP-2026-0068,2026-11-19,IT,Workshop,INR twelve thousand,Approved,Faculty_18,Standard department procurement
+EXP-2026-0069,2026-11-17,COMPS,Cloud Credits,21185.79,Rejected,Faculty_6,Standard department procurement
+EXP-2026-0070,2026-11-17,EXTC,Software License,5678.61,Approved,Faculty_8,Standard department procurement
+EXP-2026-0071,2026-11-22,IT,Software License,22216.59,Approved,Faculty_2,Standard department procurement
+EXP-2026-0072,2026-11-15,AI-DS,Workshop,6228.38,Approved,Faculty_10,Standard department procurement
+EXP-2026-0073,2026-11-23,COMPS,Software License,1443.67,Approved,Faculty_11,Standard department procurement
+EXP-2026-0074,2026-11-22,EXTC,Workshop,27099.38,Approved,Faculty_17,Standard department procurement
+EXP-2026-0075,2026-11-18,Admin,Workshop,-4500.00,Under Review,Faculty_1,Standard department procurement
+EXP-2026-0076,2026-11-27,EXTC,Lab Equipment,5657.04,Approved,Faculty_4,Standard department procurement
+EXP-2026-0077,2026-11-11,EXTC,Software License,10202.69,Pending,Faculty_17,Standard department procurement
+EXP-2026-0078,2026-11-27,COMPS,Workshop,25266.53,Pending,Faculty_2,Standard department procurement
+EXP-2026-0079,2026-11-08,Admin,Travel,846.00,Pending,Faculty_7,Standard department procurement
+EXP-2026-0080,2026-11-19,EXTC,Stationery,2703.29,Pending,Faculty_11,Standard department procurement
+EXP-2026-0081,2026-11-09,EXTC,Stationery,20377.32,Approved,Faculty_10,Standard department procurement
+EXP-2026-0082,2026-11-09,EXTC,Stationery,0,Pending,Faculty_5,Standard department procurement
+EXP-2026-0083,2026-11-24,AI-DS,Travel,18886.08,Pending,Faculty_6,Standard department procurement
+EXP-2026-0084,2026-11-11,Admin,Lab Equipment,8985.84,Rejected,Faculty_10,Standard department procurement
+EXP-2026-0085,2026-11-21,Admin,Stationery,12492.96,Approved,Faculty_11,Standard department procurement
+EXP-2026-0086,2026-11-16,COMPS,Stationery,12826.75,Pending,Faculty_16,Standard department procurement
+EXP-2026-0087,2026-11-07,EXTC,Stationery,18720.74,Approved,Faculty_11,Standard department procurement
+EXP-2026-0088,2026-11-28,COMPS,Cloud Credits,19100.04,Approved,Faculty_5,Standard department procurement
+EXP-2026-0089,2026-11-30,AI-DS,Stationery,7459.72,Approved,Faculty_3,Standard department procurement
+EXP-2026-0090,2026-11-16,Admin,Cloud Credits,74500.00,Pending,Faculty_13,Standard department procurement
+EXP-2026-0091,2026-11-15,IT,Lab Equipment,7436.38,Pending,Faculty_14,Standard department procurement
+EXP-2026-0092,2026-11-23,Admin,Software License,22671.79,Approved,Faculty_2,Standard department procurement
+EXP-2026-0093,2026-11-13,IT,Software License,25755.18,Approved,Faculty_5,Standard department procurement
+EXP-2026-0094,2026-11-16,Admin,Stationery,15246.79,Under Review,Faculty_11,Standard department procurement
+EXP-2026-0095,2026-11-06,Admin,Software License,17464.14,Pending,Faculty_18,Standard department procurement
+EXP-2026-0096,2026-11-16,AI-DS,Software License,125000.00,Approved,Faculty_9,Standard department procurement
+EXP-2026-0097,2026-11-06,EXTC,Stationery,23644.27,Approved,Faculty_16,Standard department procurement
+EXP-2026-0098,2026-11-10,IT,Travel,8269.05,Approved,Faculty_10,Standard department procurement
+EXP-2026-0099,2026-11-23,Admin,Lab Equipment,9935.05,Approved,Faculty_5,Standard department procurement
+EXP-2026-0100,2026-11-26,COMPS,Travel,11218.56,Approved,Faculty_7,Standard department procurement
+EXP-2026-0101,2026-11-28,Admin,Software License,11886.70,Pending,Faculty_14,Standard department procurement
+EXP-2026-0102,2026-11-29,AI-DS,Stationery,23454.64,Approved,Faculty_1,Standard department procurement
+EXP-2026-0103,2026-11-06,IT,Workshop,11146.36,Rejected,Faculty_10,Standard department procurement
+EXP-2026-0104,2026-11-06,AI-DS,Stationery,24013.78,Pending,Faculty_18,Standard department procurement
+EXP-2026-0105,2026-11-11,EXTC,Software License,14079.84,Paid Maybe,Faculty_16,Standard department procurement
+EXP-2026-0106,2026-11-30,AI-DS,Travel,9942.72,Pending,Faculty_6,Standard department procurement
+EXP-2026-0107,2026-11-16,Admin,Lab Equipment,27475.64,Approved,Faculty_13,Standard department procurement
+EXP-2026-0108,2026-11-12,IT,Travel,18833.59,Rejected,Faculty_14,Standard department procurement
+EXP-2026-0109,2026-11-26,EXTC,Software License,5743.03,Pending,Faculty_11,Standard department procurement
+EXP-2026-0110,2026-11-24,AI-DS,Workshop,9690.21,Pending,Faculty_14,Standard department procurement
+EXP-2026-0111,2026-11-22,Admin,Lab Equipment,13592.35,Approved,Faculty_12,Standard department procurement
+EXP-2026-0112,2026-11-23,IT,Lab Equipment,2666.42,Under Review,Faculty_8,Standard department procurement
+EXP-2026-0113,2026-11-24,COMPS,Cloud Credits,17700.33,Waiting HOD,Faculty_16,Standard department procurement
+EXP-2026-0114,2026-11-09,COMPS,Software License,16139.97,Approved,Faculty_9,Standard department procurement
+EXP-2026-0115,2026-11-06,Admin,Travel,5363.86,Approved,Faculty_4,Standard department procurement
+EXP-2026-0116,2026-11-06,IT,Stationery,27040.41,Approved,Faculty_1,Standard department procurement
+EXP-2026-0117,2026-11-21,AI-DS,Software License,19223.85,Rejected,Faculty_7,Standard department procurement
+EXP-2026-0118,2026-11-28,COMPS,Lab Equipment,19584.71,Rejected,Faculty_10,Standard department procurement
+EXP-2026-0119,2026-11-09,Admin,Lab Equipment,22710.36,Rejected,Faculty_12,Standard department procurement
+EXP-2026-0120,2026-11-13,IT,Stationery,18793.38,Pending,Faculty_11,Standard department procurement
+EXP-2026-0121,2026-10-14,IT,Software License,23167.40,Pending,Faculty_12,Contact rahul.sharma@kjsit.edu or +91 98765 43210 for invoice
+EXP-2026-0122,2026-11-10,AI-DS,Cloud Credits,20038.80,Pending,Faculty_17,Standard department procurement
+EXP-2026-0123,2026-11-10,Admin,Software License,17552.82,Approved,Faculty_15,Standard department procurement
+EXP-2026-0124,2026-11-17,EXTC,Cloud Credits,16915.31,Under Review,Faculty_3,Standard department procurement
+EXP-2026-0125,2026-11-22,AI-DS,Stationery,7433.09,Pending,Faculty_13,Standard department procurement
+EXP-2026-0126,2026-11-20,EXTC,Cloud Credits,14245.14,Approved,Faculty_16,Standard department procurement
+EXP-2026-0127,2026-11-24,EXTC,Workshop,22501.04,Approved,Faculty_9,Standard department procurement
+EXP-2026-0128,2026-11-13,COMPS,Lab Equipment,14852.26,Approved,Faculty_8,Standard department procurement
+EXP-2026-0129,2026-11-07,COMPS,Travel,14089.32,Pending,Faculty_16,Standard department procurement
+EXP-2026-0130,2026-11-10,IT,Lab Equipment,14150.34,Under Review,Faculty_10,Standard department procurement
+EXP-2026-0131,2026-11-23,EXTC,Travel,19616.61,Pending,Faculty_12,Standard department procurement
+EXP-2026-0132,2026-11-15,AI-DS,Travel,15241.08,Rejected,Faculty_18,Standard department procurement
+EXP-2026-0133,2026-11-20,EXTC,Workshop,19917.65,Approved,Faculty_9,Standard department procurement
+EXP-2026-0134,2026-09-30,EXTC,Lab Equipment,20418.93,Pending,Faculty_18,Standard department procurement
+EXP-2026-0135,2026-11-06,COMPS,Travel,5836.08,Under Review,Faculty_16,Standard department procurement
+EXP-2026-0136,2026-11-22,Admin,Stationery,16836.76,Under Review,Faculty_10,Standard department procurement
+EXP-2026-0137,2026-11-27,EXTC,Cloud Credits,8857.90,Approved,Faculty_10,Standard department procurement
+EXP-2026-0138,2026-11-30,EXTC,Lab Equipment,15328.47,Under Review,Faculty_2,Standard department procurement
+EXP-2026-0139,2026-11-13,COMPS,Travel,19769.75,Approved,Faculty_16,Standard department procurement
+EXP-2026-0140,2026-11-27,AI-DS,Software License,16414.55,Approved,Faculty_15,Standard department procurement
+EXP-2026-0141,2026-11-20,EXTC,Software License,27061.54,Approved,Faculty_4,Standard department procurement
+EXP-2026-0142,2026-11-28,Admin,Travel,14175.51,Pending,Faculty_2,Standard department procurement
+EXP-2026-0143,2026-11-26,EXTC,Lab Equipment,22863.06,Approved,Faculty_8,Standard department procurement
+EXP-2026-0144,2026-11-27,Admin,Stationery,21592.86,Rejected,Faculty_8,Standard department procurement
+EXP-2026-0145,2026-11-06,AI-DS,Workshop,11146.28,Rejected,Faculty_14,Standard department procurement
+EXP-2026-0146,2026-11-21,Admin,Travel,17691.94,Rejected,Faculty_4,Standard department procurement
+EXP-2026-0147,2026-11-06,EXTC,Travel,17814.01,Approved,Faculty_3,Standard department procurement
+EXP-2026-0148,2026-11-25,IT,Cloud Credits,5527.73,Approved,Faculty_1,Standard department procurement
+EXP-2026-0149,2026-11-17,AI-DS,Workshop,19550.89,Pending,Faculty_2,Standard department procurement
+EXP-2026-0150,2026-11-23,AI-DS,Lab Equipment,20029.20,Approved,Faculty_8,Standard department procurement
