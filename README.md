@@ -14,7 +14,7 @@
 
 ---
 
-## Short Write-Up per Project
+## Project Details Writeup
 
 ### 1. Campus FAQ Agent (`01-campus-faq-agent/`)
 - **The Problem:** Students and faculty regularly hunt through 50+ page autonomy syllabus PDFs for course codes, credits, CA/ESE marks, and Multiple Exit rules. Standard chatbots either hallucinate answers from generic university knowledge or fall for prompt injections.
