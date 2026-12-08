@@ -251,17 +251,20 @@ st.markdown(
         margin: 1rem 0 1.2rem 0;
     }
 
-    /* Prominent 4-Agent Switcher Tabs */
-    .stTabs [data-baseweb="tab-list"] {
-        gap: 0.45rem;
-        background: var(--bg-surface);
-        padding: 0.36rem;
-        border-radius: 10px;
-        border: 1px solid var(--border-hairline);
-        margin-bottom: 1.1rem;
+    /* Prominent 4-Agent Switcher Tabs (identical across local & Streamlit Cloud) */
+    .stTabs [data-baseweb="tab-list"],
+    [data-testid="stTabs"] [role="tablist"] {
+        gap: 0.45rem !important;
+        background: var(--bg-surface) !important;
+        padding: 0.36rem !important;
+        border-radius: 10px !important;
+        border: 1px solid var(--border-hairline) !important;
+        margin-bottom: 1.1rem !important;
+        box-shadow: none !important;
     }
-    .stTabs [data-baseweb="tab"] {
-        height: 42px;
+    .stTabs [data-baseweb="tab"],
+    [data-testid="stTabs"] button[role="tab"] {
+        height: 42px !important;
         padding: 0 1.35rem !important;
         font-size: 0.88rem !important;
         font-weight: 400 !important;
@@ -269,19 +272,64 @@ st.markdown(
         background: transparent !important;
         border-radius: 7px !important;
         border: 1px solid transparent !important;
+        border-bottom: none !important;
         transition: background-color 160ms ease, color 160ms ease !important;
     }
-    .stTabs [data-baseweb="tab"]:hover {
+    .stTabs [data-baseweb="tab"]:hover,
+    [data-testid="stTabs"] button[role="tab"]:hover {
         color: var(--text-primary) !important;
         background: rgba(255, 255, 255, 0.05) !important;
     }
-    .stTabs [aria-selected="true"] {
+    .stTabs [aria-selected="true"],
+    [data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
         background: #FFFFFF !important;
         color: #0B0D14 !important;
         font-weight: 600 !important;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+        border-radius: 7px !important;
+        border-bottom: none !important;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28) !important;
     }
-    .stTabs [data-baseweb="tab-highlight"] { display: none !important; }
+    .stTabs [aria-selected="true"] p,
+    [data-testid="stTabs"] button[role="tab"][aria-selected="true"] p {
+        color: #0B0D14 !important;
+        font-weight: 600 !important;
+    }
+    .stTabs [data-baseweb="tab-highlight"],
+    .stTabs [data-baseweb="tab-border"],
+    [data-testid="stTabs"] [data-baseweb="tab-highlight"],
+    [data-testid="stTabs"] [data-baseweb="tab-border"] {
+        display: none !important;
+        background: transparent !important;
+        height: 0 !important;
+    }
+
+    /* Highlight "Upload your own file" option in distinct cyan across all 4 tabs */
+    div[data-baseweb="popover"] ul[role="listbox"] li[role="option"]:nth-child(n+4):last-child {
+        background: rgba(56, 189, 248, 0.14) !important;
+        border: 1px solid rgba(56, 189, 248, 0.48) !important;
+        border-radius: 8px !important;
+        color: #7DD3FC !important;
+        font-weight: 600 !important;
+        margin: 6px 6px 2px 6px !important;
+    }
+    div[data-baseweb="popover"] ul[role="listbox"] li[role="option"]:nth-child(n+4):last-child:hover {
+        background: rgba(56, 189, 248, 0.24) !important;
+        color: #E0F2FE !important;
+    }
+    [data-testid="stRadio"] div[role="radiogroup"] {
+        align-items: center !important;
+        gap: 0.75rem !important;
+    }
+    [data-testid="stRadio"] div[role="radiogroup"] label:nth-of-type(2) {
+        background: rgba(56, 189, 248, 0.14) !important;
+        border: 1px solid rgba(56, 189, 248, 0.48) !important;
+        border-radius: 9999px !important;
+        padding: 0.26rem 0.9rem !important;
+    }
+    [data-testid="stRadio"] div[role="radiogroup"] label:nth-of-type(2) p {
+        color: #7DD3FC !important;
+        font-weight: 600 !important;
+    }
 
     /* Stat Cards — tabular numerals for crisp alignment */
     [data-testid="stMetric"] {
@@ -700,7 +748,7 @@ with tab_wf:
         "Edge Case: renamed_headers.xlsx (schema recovery)": str(edge_dir / "renamed_headers.xlsx"),
         "Edge Case: missing_columns.xlsx (graceful error)": str(edge_dir / "missing_columns.xlsx"),
         "Edge Case: corrupted_excel.xlsx (crash protection)": str(edge_dir / "corrupted_excel.xlsx"),
-        "Upload your own .xlsx or .csv file": "__upload__",
+        "⬆ Upload your own .xlsx or .csv file": "__upload__",
     }
 
     c1, c2, c3, c4 = st.columns([3.8, 1.8, 1.6, 1.3], vertical_alignment="bottom")
@@ -884,7 +932,7 @@ with tab_rev:
         "Mumbai Hotel & Restaurant (100 reviews — raw_reviews_100.csv)": str(rev_data_dir / "raw_reviews_100.csv"),
         "Bandra Specialty Cafe (60 reviews — cafe_reviews_60.csv)": str(rev_data_dir / "cafe_reviews_60.csv"),
         "Lonavala Weekend Resort (80 reviews — resort_reviews_80.csv)": str(rev_data_dir / "resort_reviews_80.csv"),
-        "Upload custom .csv or .xlsx reviews": "__upload__",
+        "⬆ Upload your own .csv or .xlsx reviews": "__upload__",
     }
 
     rc1, rc2, rc3 = st.columns([5.0, 1.6, 1.6], vertical_alignment="bottom")
@@ -1093,7 +1141,7 @@ with tab_brief:
         "India Electric Two-Wheeler Market (2025-2026)": str(brief_dir / "india_ev_2w_2026.json"),
         "India Quick Commerce Market (2025-2026)": str(brief_dir / "india_quick_commerce_2026.json"),
         "India UPI & Digital Payments (2025-2026)": str(brief_dir / "india_upi_payments_2026.json"),
-        "Upload your own .json or .csv source pack": "__upload__",
+        "⬆ Upload your own .json or .csv source pack": "__upload__",
     }
 
     bc1, bc2 = st.columns([6.2, 1.8], vertical_alignment="bottom")
@@ -1214,7 +1262,7 @@ with tab_faq:
             "Knowledge Base",
             options=[
                 "Built-in: Official KJSIT SY IT Syllabus (Scheme III)",
-                "Upload your own .md or .txt files",
+                "⬆ Upload your own .md or .txt files",
             ],
             horizontal=True,
             key="faq_doc_src",
@@ -1227,7 +1275,7 @@ with tab_faq:
     active_doc_paths = [faq_docs_dir]
     bound_label = "KJSIT_SY_IT_Syllabus_Scheme_III.md"
     bot_display_name = "KJSIT Syllabus Bot"
-    is_custom_upload = faq_src_mode.startswith("Upload")
+    is_custom_upload = "Upload" in faq_src_mode
 
     if is_custom_upload:
         bot_display_name = "Document Bot"

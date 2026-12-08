@@ -13,6 +13,6 @@ tenacity>=8.2.3
 # PDF parsing (for Campus FAQ official syllabus PDFs)
 pypdf>=4.0.0
 
-# UI & testing
-streamlit>=1.35.0
+# UI & testing (pinned to match local & Streamlit Cloud rendering identically)
+streamlit==1.50.0
 pytest>=8.0.0

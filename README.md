@@ -1,18 +1,20 @@
+<h1 align="center">⚡ kjsit.agents — Grounded AI Agents Studio</h1>
+
 <p align="center">
-  <img src="./assets/hero-banner.svg" alt="kjsit.agents — AI Engineering Internship Portfolio" width="100%" />
+  <strong>Production-grade Hybrid RAG pipelines, deterministic tool-use agents, PII-scrubbed governance, and citation-audited workflows.</strong>
+</p>
+
+<h2 align="center">
+  🚀 <a href="https://grounded-ai-agents.streamlit.app/">Launch Live Demo — grounded-ai-agents.streamlit.app</a>
+</h2>
+
+<p align="center">
+  <img src="./assets/badges-strip.svg" alt="Hybrid RAG + Tool-Use · Google Gemini Flash · 3-Tier Auto Failover · 118/118 Evals Passing · PII Guard + HITL · KJSIT IT" width="760" />
 </p>
 
 <p align="center">
-  <strong><a href="https://grounded-ai-agents.streamlit.app/">Live Demo: grounded-ai-agents.streamlit.app</a></strong> &nbsp;·&nbsp;
-  <strong>4 Grounded AI Agents</strong> &nbsp;·&nbsp;
-  <strong>118 / 118 Automated Evals</strong> &nbsp;·&nbsp;
-  <strong>Hybrid RAG + Deterministic Tool-Use</strong> &nbsp;·&nbsp;
-  <strong>PII Guard &amp; HITL</strong>
-</p>
-
-<p align="center">
-  <a href="#overview">Overview</a> &nbsp;·&nbsp;
-  <a href="#portfolio-at-a-glance">Portfolio at a Glance</a> &nbsp;·&nbsp;
+  <a href="#-about-the-studio">About</a> &nbsp;·&nbsp;
+  <a href="#-portfolio-at-a-glance">Portfolio at a Glance</a> &nbsp;·&nbsp;
   <a href="#gui-showcase">GUI Showcase</a> &nbsp;·&nbsp;
   <a href="#project-details-writeup">Project Writeups</a> &nbsp;·&nbsp;
   <a href="#evidence-of-checking--responsible-use">Evidence of Checking</a> &nbsp;·&nbsp;
@@ -21,18 +23,18 @@
 
 ---
 
-## Overview
+## 🔬 About the Studio
 
-**kjsit.agents** is an evaluation-driven AI engineering internship portfolio built for the **Department of Information Technology, K. J. Somaiya Institute of Engineering and Information Technology (KJSIT), Sion, Mumbai**.
+Welcome to **kjsit.agents** — an evaluation-driven AI engineering internship portfolio built for the **Department of Information Technology, K. J. Somaiya Institute of Engineering and Information Technology (KJSIT), Sion, Mumbai**.
 
 Rather than shipping thin prompt wrappers, all four agents run inside a unified Streamlit studio backed by a shared engineering core: **Hybrid RAG pipelining**, **deterministic tool-use compute**, **pre-inference PII redaction**, **adversarial prompt-injection firewalls**, **automated sentence-level claim auditing**, **Human-in-the-Loop (HITL) governance queues**, **unified `RunTrace` observability**, and **3-tier automatic API failover** (`Primary Gemini Key` → `Fallback Gemini Key` → `Silent Deterministic Backend`).
 
 ---
 
-## Portfolio at a Glance
+## 📊 Portfolio at a Glance
 
 <p align="center">
-  <img src="./assets/portfolio-glance.svg" alt="Portfolio at a Glance — 4 Agents, 118/118 Evals, 4 Responsible AI Layers, 3-Tier Failover" width="100%" />
+  <img src="./assets/portfolio-glance.svg" alt="Portfolio at a Glance — 4 Agents, 118/118 Evals, 4 Responsible AI Layers, 3-Tier Failover" width="88%" />
 </p>
 
 | # | Agent | Core Architecture | Eval Suite (v1 → v2 & Recorded Failures) | Video Demo |
