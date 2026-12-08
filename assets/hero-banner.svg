@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="kjsit.agents — AI Engineering Internship Portfolio">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0D14"/>
+      <stop offset="55%" stop-color="#111626"/>
+      <stop offset="100%" stop-color="#141328"/>
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#B4F74E"/>
+    </linearGradient>
+    <linearGradient id="coreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <radialGradient id="glowRight" cx="76%" cy="50%" r="36%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0B0D14" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="gridPat" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.035)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="0" y="0" width="1200" height="420" rx="22" fill="url(#bgGrad)"/>
+  <rect x="0" y="0" width="1200" height="420" rx="22" fill="url(#gridPat)"/>
+  <rect x="0" y="0" width="1200" height="420" rx="22" fill="url(#glowRight)"/>
+  <rect x="1" y="1" width="1198" height="418" rx="21" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="1.5"/>
+
+  <!-- Left Column: Eyebrow Pill -->
+  <rect x="52" y="44" width="322" height="32" rx="16" fill="rgba(56,189,248,0.10)" stroke="rgba(56,189,248,0.38)" stroke-width="1"/>
+  <circle cx="72" cy="60" r="4.5" fill="#38BDF8"/>
+  <text x="86" y="64.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#7DD3FC">AI ENGINEERING · INTERNSHIP PORTFOLIO</text>
+
+  <!-- Headline -->
+  <text x="52" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="-1.5" fill="#F8FAFC">kjsit.<tspan fill="#38BDF8">agents</tspan></text>
+  <rect x="52" y="152" width="142" height="4" rx="2" fill="url(#accentBar)"/>
+
+  <!-- Subtitle -->
+  <text x="52" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="400" fill="#CBD5E1">Four grounded AI agents. Real-world workflows.</text>
+  <text x="52" y="224" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="400" fill="#CBD5E1">Measurable, evaluation-driven outcomes.</text>
+
+  <!-- Meta Line -->
+  <text x="52" y="268" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#94A3B8">KJSIT Dept. of Information Technology · Aayush Mulane</text>
+
+  <!-- 3 Pillar Chips -->
+  <rect x="52" y="302" width="154" height="36" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(56,189,248,0.35)" stroke-width="1"/>
+  <text x="129" y="324.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E0F2FE">Hybrid RAG Pipeline</text>
+
+  <rect x="218" y="302" width="166" height="36" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(167,139,250,0.35)" stroke-width="1"/>
+  <text x="301" y="324.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#EDE9FE">Deterministic Tool-Use</text>
+
+  <rect x="396" y="302" width="144" height="36" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(180,247,78,0.35)" stroke-width="1"/>
+  <text x="468" y="324.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#ECFCCB">Human-in-the-Loop</text>
+
+  <!-- Right Column: Connecting Lines to Core -->
+  <line x1="762" y1="158" x2="880" y2="210" stroke="rgba(56,189,248,0.45)" stroke-width="2" stroke-dasharray="4 4"/>
+  <line x1="998" y1="158" x2="880" y2="210" stroke="rgba(167,139,250,0.45)" stroke-width="2" stroke-dasharray="4 4"/>
+  <line x1="762" y1="262" x2="880" y2="210" stroke="rgba(180,247,78,0.45)" stroke-width="2" stroke-dasharray="4 4"/>
+  <line x1="998" y1="262" x2="880" y2="210" stroke="rgba(56,189,248,0.45)" stroke-width="2" stroke-dasharray="4 4"/>
+
+  <!-- Card 01: Campus FAQ -->
+  <rect x="616" y="56" width="244" height="122" rx="14" fill="#131826" stroke="rgba(56,189,248,0.35)" stroke-width="1.2"/>
+  <rect x="616" y="56" width="244" height="4" rx="2" fill="#38BDF8"/>
+  <rect x="634" y="76" width="32" height="22" rx="6" fill="rgba(56,189,248,0.16)"/>
+  <text x="650" y="91" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#38BDF8">01</text>
+  <text x="676" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Campus FAQ</text>
+  <text x="634" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#94A3B8">Hybrid RAG Pipeline</text>
+  <text x="634" y="148" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#7DD3FC">BM25+TF-IDF · Fail-closed</text>
+
+  <!-- Card 02: Review Summariser -->
+  <rect x="900" y="56" width="248" height="122" rx="14" fill="#131826" stroke="rgba(167,139,250,0.35)" stroke-width="1.2"/>
+  <rect x="900" y="56" width="248" height="4" rx="2" fill="#A78BFA"/>
+  <rect x="918" y="76" width="32" height="22" rx="6" fill="rgba(167,139,250,0.16)"/>
+  <text x="934" y="91" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#C4B5FD">02</text>
+  <text x="960" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Review Summariser</text>
+  <text x="918" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#94A3B8">Batch-20 Intelligence</text>
+  <text x="918" y="148" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#C4B5FD">PII Scrubber · HITL Queue</text>
+
+  <!-- Card 03: Research Brief -->
+  <rect x="616" y="242" width="244" height="122" rx="14" fill="#131826" stroke="rgba(180,247,78,0.35)" stroke-width="1.2"/>
+  <rect x="616" y="242" width="244" height="4" rx="2" fill="#B4F74E"/>
+  <rect x="634" y="262" width="32" height="22" rx="6" fill="rgba(180,247,78,0.15)"/>
+  <text x="650" y="277" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#B4F74E">03</text>
+  <text x="676" y="278" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Research Brief</text>
+  <text x="634" y="308" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#94A3B8">Decoupled FactTable</text>
+  <text x="634" y="334" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#D9F99D">Claim Audit · 100% Cited</text>
+
+  <!-- Card 04: Workflow Automation -->
+  <rect x="900" y="242" width="248" height="122" rx="14" fill="#131826" stroke="rgba(56,189,248,0.35)" stroke-width="1.2"/>
+  <rect x="900" y="242" width="248" height="4" rx="2" fill="#38BDF8"/>
+  <rect x="918" y="262" width="32" height="22" rx="6" fill="rgba(56,189,248,0.16)"/>
+  <text x="934" y="277" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#38BDF8">04</text>
+  <text x="960" y="278" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Workflow Ops</text>
+  <text x="918" y="308" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#94A3B8">Deterministic Compute</text>
+  <text x="918" y="334" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#7DD3FC">Tool-Use · Schema Recovery</text>
+
+  <!-- Center Core Badge -->
+  <circle cx="880" cy="210" r="42" fill="#0B0D14" stroke="url(#coreGrad)" stroke-width="3"/>
+  <circle cx="880" cy="210" r="35" fill="url(#coreGrad)" fill-opacity="0.22"/>
+  <text x="880" y="205" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="800" letter-spacing="0.8" fill="#F8FAFC">VERIFIED</text>
+  <text x="880" y="220" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="800" letter-spacing="0.8" fill="#7DD3FC">AI CORE</text>
+</svg>

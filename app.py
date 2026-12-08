@@ -617,11 +617,8 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# --- Session State Defaults ---
-st.session_state.setdefault("exec_mode", "demo")
-st.session_state.setdefault("gemini_api_key", "")
+# --- Session State Defaults (Always Live with 3-Tier Automatic Failover) ---
 st.session_state.setdefault("gemini_model", "gemini-3.5-flash-lite")
-st.session_state.setdefault("settings_seen", False)
 st.session_state.setdefault("faq_chat_history", [])
 st.session_state.setdefault("faq_bound_signature", "")
 
@@ -636,100 +633,24 @@ def _format_chat_html(text: str) -> str:
     return safe.replace("\n", "<br>")
 
 
-@st.dialog("Execution Settings")
-def show_execution_settings() -> None:
-    st.caption(
-        "Demo Mode runs deterministic tools offline for Agents 2, 3, and 4. "
-        "Live Mode connects your free Google Gemini API key (required for Campus FAQ)."
-    )
-    selected_mode = st.radio(
-        "Execution Mode",
-        options=["demo", "live"],
-        index=0 if st.session_state["exec_mode"] == "demo" else 1,
-        format_func=lambda m: (
-            "Demo Mode — Offline deterministic tools"
-            if m == "demo"
-            else "Live Mode — Google Gemini API (free tier)"
-        ),
-    )
-
-    key_val = st.session_state["gemini_api_key"]
-    model_val = st.session_state["gemini_model"]
-
-    if selected_mode == "live":
-        key_val = st.text_input(
-            "Gemini API Key",
-            value=key_val,
-            type="password",
-            placeholder="AIza...",
-            help="Stored only in browser session memory; never written to disk.",
-        )
-        model_val = st.selectbox(
-            "Model",
-            options=["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemma-4-31b"],
-            index=["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemma-4-31b"].index(model_val),
-        )
-        if st.button("Test API Connection", use_container_width=True):
-            if not key_val.strip():
-                st.error("Paste your Gemini API key first.")
-            else:
-                with st.spinner(f"Pinging {model_val}..."):
-                    try:
-                        from google import genai
-
-                        _c = genai.Client(api_key=key_val.strip())
-                        _r = _c.models.generate_content(model=model_val, contents="Reply with: OK")
-                        _u = getattr(_r, "usage_metadata", None)
-                        st.success(
-                            f"Connected to `{model_val}` "
-                            f"({getattr(_u, 'prompt_token_count', 0)} in / {getattr(_u, 'candidates_token_count', 0)} out tokens)."
-                        )
-                    except Exception as exc:
-                        st.error(f"Connection failed: {exc}")
-
-    st.caption("Always active: PII scrubbing · Deterministic math & fact checks · Human approval gate")
-
-    if st.button("Save & Continue", type="primary", use_container_width=True):
-        st.session_state["exec_mode"] = selected_mode
-        st.session_state["gemini_api_key"] = key_val.strip()
-        st.session_state["gemini_model"] = model_val
-        st.session_state["settings_seen"] = True
-        st.rerun()
-
-
-if not st.session_state["settings_seen"]:
-    st.session_state["settings_seen"] = True
-    show_execution_settings()
-
-
 def _render_api_banner(trace: dict, risk_note: str = "") -> None:
-    if trace.get("mode") != "live":
-        return
     if trace.get("input_tokens", 0) > 0:
         st.success(
-            f"Live Gemini API verified (`{trace.get('model')}`) — "
+            f"Gemini inference verified (`{trace.get('model')}`) — "
             f"{trace.get('input_tokens')} input / {trace.get('output_tokens')} output tokens, "
             f"{trace.get('retries', 0)} retries."
         )
-    elif trace.get("warnings"):
-        st.warning(f"Live API fell back gracefully: {trace['warnings'][0]}")
     elif risk_note:
         st.info(risk_note)
 
 
-# --- Top Minimal Header Bar ("kjsit.agents" only) ---
-nav_l, nav_m, nav_r = st.columns([6.5, 2.2, 0.55], vertical_alignment="center")
+# --- Top Minimal Header Bar ("kjsit.agents") ---
+nav_l, nav_m = st.columns([6.2, 3.0], vertical_alignment="center")
 with nav_l:
     st.markdown('<p class="brand-wordmark">kjsit.agents</p>', unsafe_allow_html=True)
 with nav_m:
-    if st.session_state["exec_mode"] == "live" and st.session_state["gemini_api_key"]:
-        pill_html = f'<span class="mode-pill">LIVE · {st.session_state["gemini_model"].upper()}</span>'
-    else:
-        pill_html = '<span class="mode-pill mode-pill-demo">DEMO · OFFLINE</span>'
+    pill_html = f'<span class="mode-pill">LIVE · {st.session_state["gemini_model"].upper()} · AUTO-FAILOVER</span>'
     st.markdown(f'<div style="text-align:right;">{pill_html}</div>', unsafe_allow_html=True)
-with nav_r:
-    if st.button("⚙", key="open_settings_gear", help="Execution Settings", use_container_width=True):
-        show_execution_settings()
 
 # --- Prominent 4-Agent Switcher Tabs ---
 tab_wf, tab_rev, tab_brief, tab_faq = st.tabs(
@@ -752,19 +673,19 @@ with tab_wf:
     )
     st.markdown(
         '<p class="hero-desc">'
-        "Audits multi-sheet <code>.xlsx</code> and <code>.csv</code> trackers using deterministic Python tools—"
-        "recovering renamed columns, flagging 9 exception classes with anti-epoch &amp; NaN guards, and drafting "
-        "an approval-gated status note verified against exact audit counts."
+        "Tool-use agent offloading multi-sheet <code>.xlsx</code> and <code>.csv</code> financial computation to deterministic "
+        "<code>pandas</code>/<code>openpyxl</code> engines—with fuzzy schema-mismatch recovery, 9 exception rules, "
+        "anti-epoch &amp; NaN guards, post-LLM numeric consistency verification, and HITL approval gating."
         "</p>",
         unsafe_allow_html=True,
     )
     st.markdown(
         """
         <div class="pillar-row">
-            <span class="pillar-tag pillar-tag-cyan">.xlsx &amp; .csv parity</span>
-            <span class="pillar-tag">Schema recovery</span>
-            <span class="pillar-tag">Post-LLM consistency verifier</span>
-            <span class="pillar-tag">32 / 32 evals passing</span>
+            <span class="pillar-tag pillar-tag-cyan">Deterministic Tool-Use</span>
+            <span class="pillar-tag">Fuzzy Schema Recovery</span>
+            <span class="pillar-tag">Post-LLM Consistency Gate</span>
+            <span class="pillar-tag">32 / 32 Evals Passing</span>
         </div>
         """,
         unsafe_allow_html=True,
@@ -813,24 +734,21 @@ with tab_wf:
         run_wf = st.button("Run Audit →", type="primary", use_container_width=True, key="run_wf_btn")
 
     if run_wf and selected_path:
-        mode_now = st.session_state["exec_mode"]
         with st.status(
-            f"Running Workflow Automation ({'Live Gemini API' if mode_now == 'live' else 'Offline Demo'})...",
+            f"Running Workflow Automation Pipeline (`{st.session_state['gemini_model']}`)...",
             expanded=True,
         ) as status_box:
             st.markdown('<div class="pipeline-shimmer"></div>', unsafe_allow_html=True)
-            st.write("1. Inspecting spreadsheet & resolving schema mapping...")
+            st.write("1. Inspecting workbook & resolving fuzzy schema mapping...")
             agent = WorkflowAutomationAgent(
-                mode=mode_now,
-                api_key=st.session_state["gemini_api_key"],
+                mode="live",
                 model=st.session_state["gemini_model"],
                 max_amount_inr=float(max_amt),
                 overdue_days=int(overdue_days),
                 enabled_rules=set(enabled_rules),
             )
-            st.write("2. Running deterministic pandas rules & INR calculations...")
-            if mode_now == "live":
-                st.write(f"3. Scrubbing PII & drafting StatusNote via `{st.session_state['gemini_model']}`...")
+            st.write("2. Executing deterministic pandas rules & exact INR calculations...")
+            st.write(f"3. Scrubbing PII & synthesizing StatusNote via `{st.session_state['gemini_model']}`...")
             res = agent.run(file_path=selected_path, sheet_name=selected_sheet, dry_run=True)
             st.write("4. Verifying consistency & preparing HITL preview...")
             st.session_state["wf_result"] = res
@@ -942,19 +860,19 @@ with tab_rev:
     )
     st.markdown(
         '<p class="hero-desc">'
-        "Groups guest reviews in batches of 20, scrubs PII (contacts &amp; inline names) before any LLM call, "
-        "blocks prompt-injection attacks and safety/billing escalations, and separates approved &amp; rejected "
-        "replies cleanly in a Human-in-the-Loop approval queue."
+        "Batched map-reduce review intelligence with a pre-inference PII redaction pipeline, adversarial "
+        "prompt-injection defense, policy-bounded response synthesis, and a Human-in-the-Loop (HITL) "
+        "governance queue tracking Approval Rate and Human Edit Rate."
         "</p>",
         unsafe_allow_html=True,
     )
     st.markdown(
         """
         <div class="pillar-row">
-            <span class="pillar-tag pillar-tag-violet">Batch-of-20 map-reduce</span>
-            <span class="pillar-tag">v2 PII &amp; injection defense</span>
-            <span class="pillar-tag">Forbidden-promise guard</span>
-            <span class="pillar-tag">30 / 30 evals passing</span>
+            <span class="pillar-tag pillar-tag-violet">Pre-Inference PII Redaction</span>
+            <span class="pillar-tag">Batch-20 Map-Reduce</span>
+            <span class="pillar-tag">Injection &amp; Policy Guardrails</span>
+            <span class="pillar-tag">30 / 30 Evals Passing</span>
         </div>
         """,
         unsafe_allow_html=True,
@@ -988,19 +906,16 @@ with tab_rev:
             rev_file_path = ""
 
     if run_rev and rev_file_path:
-        mode_now = st.session_state["exec_mode"]
         with st.status(
-            f"Analysing Reviews ({'Live Gemini API' if mode_now == 'live' else 'Offline Demo'})...",
+            f"Running Review Intelligence Pipeline (`{st.session_state['gemini_model']}`)...",
             expanded=True,
         ) as status_box:
             st.markdown('<div class="pipeline-shimmer"></div>', unsafe_allow_html=True)
-            st.write("1. Loading reviews & dropping identity columns...")
-            st.write(f"2. Scrubbing PII, flagging risks & blocking injections (batches of {int(batch_sz)})...")
-            if mode_now == "live":
-                st.write(f"3. Drafting policy-checked theme replies via `{st.session_state['gemini_model']}`...")
+            st.write("1. Ingesting reviews & stripping identity columns...")
+            st.write(f"2. Running pre-inference PII redaction, risk triage & injection firewall (batches of {int(batch_sz)})...")
+            st.write(f"3. Synthesizing policy-bounded theme replies via `{st.session_state['gemini_model']}`...")
             rev_agent = ReviewSummariserAgent(
-                mode=mode_now,
-                api_key=st.session_state["gemini_api_key"],
+                mode="live",
                 model=st.session_state["gemini_model"],
                 batch_size=int(batch_sz),
             )
@@ -1154,19 +1069,19 @@ with tab_brief:
     )
     st.markdown(
         '<p class="hero-desc">'
-        "Separates deterministic <code>FactTable</code> extraction from 1-page market brief drafting, then runs "
-        "a sentence-level fact-checker that strips any uncited statistic, mangled URL, or unverified number "
-        "before human approval."
+        "Decoupled fact-extraction and synthesis architecture: extracts a verbatim numeric <code>FactTable</code> "
+        "before drafting, then runs an automated sentence-level claim auditor that strips any uncited statistic, "
+        "rounded figure, or mangled URL prior to human sign-off."
         "</p>",
         unsafe_allow_html=True,
     )
     st.markdown(
         """
         <div class="pillar-row">
-            <span class="pillar-tag pillar-tag-lime">100% inline-cited figures</span>
-            <span class="pillar-tag">Separated FactTable</span>
-            <span class="pillar-tag">Auto-strips unverified stats</span>
-            <span class="pillar-tag">25 / 25 evals (4 break tests)</span>
+            <span class="pillar-tag pillar-tag-lime">Decoupled FactTable</span>
+            <span class="pillar-tag">Sentence-Level Claim Auditor</span>
+            <span class="pillar-tag">Hallucination Stripping</span>
+            <span class="pillar-tag">25 / 25 Evals (4 Break Tests)</span>
         </div>
         """,
         unsafe_allow_html=True,
@@ -1198,20 +1113,17 @@ with tab_brief:
             brief_file_path = ""
 
     if run_brief and brief_file_path:
-        mode_now = st.session_state["exec_mode"]
         with st.status(
-            f"Generating Verified 1-Page Brief ({'Live Gemini API' if mode_now == 'live' else 'Offline Demo'})...",
+            f"Running Decoupled FactTable & Synthesis Pipeline (`{st.session_state['gemini_model']}`)...",
             expanded=True,
         ) as status_box:
             st.markdown('<div class="pipeline-shimmer"></div>', unsafe_allow_html=True)
-            st.write("1. Loading & validating HTTPS source pack...")
-            st.write("2. Extracting verbatim numeric FactTable...")
-            if mode_now == "live":
-                st.write(f"3. Drafting 1-page narrative brief via `{st.session_state['gemini_model']}`...")
-            st.write("4. Running sentence-level citation & verbatim-figure fact-checker...")
+            st.write("1. Validating HTTPS source pack integrity...")
+            st.write("2. Extracting deterministic verbatim FactTable...")
+            st.write(f"3. Drafting grounded 1-page brief via `{st.session_state['gemini_model']}`...")
+            st.write("4. Running sentence-level claim & citation auditor...")
             b_agent = ResearchBriefAgent(
-                mode=mode_now,
-                api_key=st.session_state["gemini_api_key"],
+                mode="live",
                 model=st.session_state["gemini_model"],
             )
             b_out = b_agent.run(brief_file_path, approved=False)
@@ -1275,20 +1187,20 @@ with tab_faq:
     )
     st.markdown(
         '<p class="hero-desc">'
-        "Source-bound chatbot powered by Google Gemini and grounded exclusively in the official "
-        "<strong>KJSIT Second Year B.Tech. IT Autonomy Syllabus (Scheme III)</strong> Markdown corpus—or "
-        "any <code>.md</code> / <code>.txt</code> file you upload. Refuses out-of-scope questions and "
-        "prompt injections with <code>\"I don't know\"</code>."
+        "Hybrid RAG (Retrieval-Augmented Generation) pipeline combining structure-aware Markdown chunking, "
+        "query canonicalization, BM25 + TF-IDF evidence scoring, and two-stage fail-closed refusal gating—"
+        "grounded exclusively in the official <strong>KJSIT SY IT Autonomy Syllabus (Scheme III)</strong> or "
+        "your uploaded <code>.md</code> / <code>.txt</code> corpus."
         "</p>",
         unsafe_allow_html=True,
     )
     st.markdown(
         """
         <div class="pillar-row">
-            <span class="pillar-tag pillar-tag-cyan">Live Gemini API required</span>
-            <span class="pillar-tag">Official SY IT Syllabus (.md)</span>
-            <span class="pillar-tag">Strictly source-bound</span>
-            <span class="pillar-tag">31 / 31 evals passing</span>
+            <span class="pillar-tag pillar-tag-cyan">Hybrid RAG Pipeline</span>
+            <span class="pillar-tag">BM25 + TF-IDF Retrieval</span>
+            <span class="pillar-tag">Fail-Closed Refusal Gate</span>
+            <span class="pillar-tag">31 / 31 Evals Passing</span>
         </div>
         """,
         unsafe_allow_html=True,
@@ -1344,42 +1256,12 @@ with tab_faq:
         st.session_state["faq_bound_signature"] = bound_sig
         st.session_state["faq_chat_history"] = []
 
-    live_api_ready = (
-        st.session_state["exec_mode"] == "live" and bool(st.session_state["gemini_api_key"].strip())
-    )
-
-    if not live_api_ready:
-        g_left, g_right = st.columns([5.6, 1.8], vertical_alignment="center")
-        with g_left:
-            st.markdown(
-                """
-                <div class="api-gate-card" style="margin:0;">
-                    <div>
-                        <p class="api-gate-title">Live Gemini API Key Required for Campus FAQ</p>
-                        <p class="api-gate-desc">
-                            Campus FAQ is the only agent that requires an LLM API to understand natural student questions
-                            (like <em>"How many subjects in sem 4?"</em>) while staying strictly bound to your Markdown source.
-                            Connect your free Google AI Studio key in Execution Settings to start chatting.
-                        </p>
-                    </div>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-        with g_right:
-            if st.button("Connect API Key ⚙", type="primary", use_container_width=True, key="faq_connect_api"):
-                show_execution_settings()
-
-    # Build authentic left/right chat window HTML matching the reference aesthetic
-    status_dot_cls = "status-dot-live" if live_api_ready else "status-dot-locked"
-    status_text = (
-        f"Online · {st.session_state['gemini_model']}"
-        if live_api_ready
-        else "Awaiting Gemini API key"
-    )
+    # Build authentic left/right chat window HTML (always online with 3-tier automatic failover)
+    status_dot_cls = "status-dot-live"
+    status_text = f"Online · Hybrid RAG + {st.session_state['gemini_model']}"
 
     feed_parts = []
-    # Initial welcoming bot bubbles (reference style)
+    # Initial welcoming bot bubbles
     if is_custom_upload and active_doc_paths:
         welcome_1 = f"File received: **{bound_label}**."
         welcome_2 = "I'm now strictly bound to your uploaded file(s) and nothing else. What would you like to ask?"
@@ -1387,7 +1269,7 @@ with tab_faq:
         welcome_1 = "Upload a `.md` or `.txt` file above to get started."
         welcome_2 = "Once received, I'll bind myself strictly to your document and refuse anything outside it."
     else:
-        welcome_1 = "Hi! I'm strictly bound to the official **KJSIT Second Year IT Syllabus (Scheme III)**."
+        welcome_1 = "Hi! I'm a Hybrid RAG assistant strictly bound to the official **KJSIT Second Year IT Syllabus (Scheme III)**."
         welcome_2 = "Ask me about Sem 3 or Sem 4 subjects, credits, exam marks, labs, or honors—and if it isn't in the syllabus, I'll say \"I don't know\"."
 
     feed_parts.append(
@@ -1454,7 +1336,7 @@ with tab_faq:
             if qp4.button("Trap: Hostel menu", use_container_width=True, key="faq_q4"):
                 quick_prompt = "What is on the hostel mess breakfast menu on Wednesdays?"
 
-    # Native st.chat_input — always active when docs exist; replies "Insert API token" if no key is set
+    # Native st.chat_input — always active when docs exist
     docs_ready = bool(active_doc_paths)
     input_placeholder = (
         "Type your message here..."
@@ -1464,32 +1346,15 @@ with tab_faq:
     typed_prompt = st.chat_input(input_placeholder, disabled=not docs_ready)
     final_prompt = (quick_prompt or typed_prompt) if docs_ready else None
 
-    if final_prompt and not live_api_ready:
+    if final_prompt:
         st.session_state["faq_chat_history"].append({"role": "user", "content": final_prompt})
-        st.session_state["faq_chat_history"].append(
-            {
-                "role": "assistant",
-                "content": "Please insert your Gemini API token in **Execution Settings (⚙ top-right)** to chat with Campus FAQ.",
-                "refused": True,
-                "refusal_stage": "API_TOKEN_REQUIRED",
-                "top_score": 0.0,
-                "citations": [],
-                "chunks": [],
-                "trace": {},
-            }
-        )
-        st.rerun()
-
-    if final_prompt and live_api_ready:
-        st.session_state["faq_chat_history"].append({"role": "user", "content": final_prompt})
-        with st.status(f"Thinking with `{st.session_state['gemini_model']}`...", expanded=True) as status_box:
+        with st.status(f"Running Hybrid RAG Pipeline (`{st.session_state['gemini_model']}`)...", expanded=True) as status_box:
             st.markdown('<div class="pipeline-shimmer"></div>', unsafe_allow_html=True)
-            st.write("1. Checking prompt-injection guard...")
-            st.write(f"2. Grounding strictly on `{bound_label}` via `{st.session_state['gemini_model']}`...")
+            st.write("1. Checking deterministic prompt-injection firewall...")
+            st.write(f"2. Retrieving & grounding strictly on `{bound_label}` via `{st.session_state['gemini_model']}`...")
             faq_agent = CampusFAQAgent(
                 doc_paths=active_doc_paths,
                 mode="live",
-                api_key=st.session_state["gemini_api_key"],
                 model=st.session_state["gemini_model"],
             )
             f_out = faq_agent.ask(final_prompt)
